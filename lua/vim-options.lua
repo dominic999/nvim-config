@@ -3,6 +3,23 @@ vim.cmd("set tabstop=4")
 vim.cmd("set softtabstop=2")
 vim.cmd("set shiftwidth=2")
 vim.cmd("set relativenumber")
-vim.keymap.set("n", "<leader>cb", vim.diagnostic.open_float, {})
-vim.g.mapleader = ","
-vim.g.maplocalleader = ","
+vim.keymap.set("n", "<leader>d", function()
+  vim.diagnostic.open_float(nil, { border = "rounded" })
+end, { desc = "Open diagnostics float", silent = true })
+vim.diagnostic.config({virtual_text=true})
+vim.diagnostic.config({
+  severity_sort = true,
+  virtual_text = {
+    severity = { min = vim.diagnostic.severity.ERROR },
+  },
+  signs = {
+    severity = { min = vim.diagnostic.severity.ERROR },
+  },
+  underline = {
+    severity = { min = vim.diagnostic.severity.ERROR },
+  },
+  float = {
+    severity = { min = vim.diagnostic.severity.WARN },
+  },
+})
+

@@ -8,7 +8,7 @@ return {
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
-      ensure_installed = {"lua_ls", "ts_ls", "ast_grep"}
+      ensure_installed = {"basedpyright", "lua_ls", "ts_ls", "ast_grep", "eslint", "tailwindcss", "emmet_language_server"}
     },
     dependencies = {
       { 
