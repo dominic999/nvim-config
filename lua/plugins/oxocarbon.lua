@@ -1,4 +1,4 @@
--- return { 
+return { 
 --   "catppuccin/nvim",
 --   name = "catppuccin",
 --   priority = 1000,
@@ -8,15 +8,25 @@
 --     
 -- }
 --
-return {
-  "nyoom-engineering/oxocarbon.nvim",
-  name = "oxocarbon",
-  priority = 1000,
-  config = function ()
-    vim.opt.background = "dark"
-    vim.cmd.colorscheme "oxocarbon"
-    
-  end
+-- return {
+--   "nyoom-engineering/oxocarbon.nvim",
+--   name = "oxocarbon",
+--   priority = 1000,
+--   config = function ()
+--     vim.opt.background = "dark"
+--     vim.cmd.colorscheme "oxocarbon"
+--     -- vim.opt.termguicolors = true
+--     -- for _, g in ipairs({
+--     --   "Normal","NormalNC","NormalFloat","SignColumn","EndOfBuffer",
+--     --   "LineNr","CursorLine","CursorLineNr","FoldColumn","Pmenu","PmenuSel","WinSeparator","FloatBorder"
+--     -- }) do
+--     --   vim.api.nvim_set_hl(0, g, { bg = "none" })
+--     -- end
+--     vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+--     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+--     vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
+--     
+--   end
 
   -- Add in any other configuration; 
   --   event = foo, 

@@ -8,6 +8,27 @@ return {
   },
   lazy = false,
   config = function()
-    vim.keymap.set("n", "<C-b>", ":Neotree filesystem reveal right<CR>", {})
+    require("neo-tree").setup({
+      default_component_configs = {
+        icon = {
+          enabled = true,
+          folder_closed = "",
+          folder_open = "",
+          folder_empty = "",
+          default = "", -- icon pentru fișiere
+        },
+        git_status = {
+          symbols = {
+            added     = "",
+            modified  = "",
+            deleted   = "",
+            renamed   = "",
+            untracked = "",
+          },
+        },
+      },
+    })
+    vim.keymap.set("n", "<leader>e", ":Neotree filesystem toggle right<CR>", {})
+    vim.keymap.set("n", "<leader>w", ":Neotree filesystem focus<CR>", {})
   end
 }

@@ -1,6 +1,6 @@
 -- Bootstrap lazy.nvim
-vim.g.mapleader = ","
-vim.g.maplocalleader = ","
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -21,6 +21,7 @@ vim.opt.rtp:prepend(lazypath)
 
 local plugins = {}
 local opts = {}
+
 
 require("vim-options")
 require("lazy").setup("plugins")
