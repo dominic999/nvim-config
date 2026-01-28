@@ -8,7 +8,14 @@ return {
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
-      ensure_installed = {"basedpyright", "lua_ls", "ts_ls", "ast_grep", "eslint", "tailwindcss", "emmet_language_server"}
+      ensure_installed = {"basedpyright",
+      "lua_ls",
+      "ts_ls",
+      "ast_grep",
+      "eslint",
+      "tailwindcss",
+      "emmet_language_server",
+      "codebook"}
     },
     dependencies = {
       { 
@@ -21,16 +28,16 @@ return {
   {
     "neovim/nvim-lspconfig",
     config = function ()
-      local lspconfig = require("lspconfig")
       local configs = require('lspconfig/configs')
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities.textDocument.completion.completionItem.snippetSupport = true
 
-      lspconfig.lua_ls.setup({})
-      lspconfig.ts_ls.setup({})
-      lspconfig.ast_grep.setup({})
+      vim.lsp.config("lua_ls",{})
+      vim.lsp.config("ts_ls",{})
+      vim.lsp.config("ast_grep",{})
+      vim.lsp.config("codebook", {})
 
-      lspconfig.emmet_ls.setup({
+      vim.lsp.config("emmet_ls", {
         capabilities = capabilities,
         filetypes = { "css", "eruby", "html", "javascript", "javascriptreact", "less", "sass", "scss", "svelte", "pug", "typescriptreact", "vue" },
         init_options = {
@@ -45,6 +52,7 @@ return {
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
       vim.keymap.set({"n", "v"}, "<leader>ca", vim.lsp.buf.code_action, {})
+      vim.keymap.set("n", "<leader>d", ":lua vim.diagnostic.open_float()<CR>")
 
     end
   }

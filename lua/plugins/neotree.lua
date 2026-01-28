@@ -8,6 +8,7 @@ return {
   },
   lazy = false,
   config = function()
-    vim.keymap.set("n", "<C-b>", ":Neotree filesystem reveal right<CR>", {})
+    vim.keymap.set("n", "<leader>e", ":Neotree filesystem toggle right<CR>", {})
+    vim.keymap.set("n", "<leader>w", ":Neotree filesystem focus<CR>", {})
   end
 }
