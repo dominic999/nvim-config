@@ -15,7 +15,11 @@ return {
       "eslint",
       "tailwindcss",
       "emmet_language_server",
-      "codebook"}
+      "codebook",
+      "air",
+      "clangd",
+      "bqls"
+    },
     },
     dependencies = {
       { 
@@ -36,6 +40,17 @@ return {
       vim.lsp.config("ts_ls",{})
       vim.lsp.config("ast_grep",{})
       vim.lsp.config("codebook", {})
+      vim.lsp.config("air", {})
+      -- require("lspconfig").clangd.setup({})
+      vim.lsp.config("clangd", {
+        capabilities = capabilities,
+        filetypes = {"c", "cpp"}
+      })
+
+      vim.lsp.config("bqls", {
+        capabilities = capabilities,
+        filetypes = {"sql"}
+      })
 
       vim.lsp.config("emmet_ls", {
         capabilities = capabilities,
@@ -53,6 +68,7 @@ return {
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
       vim.keymap.set({"n", "v"}, "<leader>ca", vim.lsp.buf.code_action, {})
       vim.keymap.set("n", "<leader>d", ":lua vim.diagnostic.open_float()<CR>")
+      vim.keymap.set("n", "<leader>r", ":lua vim.lsp.buf.rename()<CR>")
 
     end
   }

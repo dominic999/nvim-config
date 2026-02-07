@@ -5,10 +5,14 @@ vim.cmd("set shiftwidth=2")
 vim.cmd("set relativenumber")
 vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
 vim.keymap.set("i", "kj", "<Esc>", { noremap = true, silent = true })
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { noremap = true, silent = true })
+-- vim.keymap.set("n", "f", "s", { remap = true, silent = true })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { noremap = true, silent = true })
 vim.keymap.set("i", "<CAPS>", "<Esc>", { noremap = true, silent = true })
 vim.cmd("set clipboard+=unnamedplus")
 vim.cmd("set nowrap");
 vim.keymap.set("n", "<leader>t", ":tabnew<CR>")
+vim.g.vimtex_view_method = "zathura"
 vim.keymap.set("n", "<leader>oa", function()
   vim.diagnostic.open_float(nil, { border = "rounded" })
 end, 
