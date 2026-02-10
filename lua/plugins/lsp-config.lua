@@ -1,76 +1,114 @@
+
 return {
 
   {
     "mason-org/mason.nvim",
-    opts = {}
+    opts = {},
   },
 
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
-      ensure_installed = {"basedpyright",
-      "lua_ls",
-      "ts_ls",
-      "ast_grep",
-      "eslint",
-      "tailwindcss",
-      "emmet_language_server",
-      "codebook",
-      "air",
-      "clangd",
-      "bqls"
-    },
+      ensure_installed = {
+        -- doar ce chiar folosești frecvent
+        "lua_ls",
+        "ts_ls",
+        "eslint",
+        "tailwindcss",
+        "emmet_language_server",
+        -- restul le poți adăuga la nevoie:
+        -- "basedpyright",
+        -- "clangd",
+        -- "bqls",
+        -- "ast_grep",
+      },
     },
     dependencies = {
-      { 
-        "mason-org/mason.nvim", opts = {} 
-      },
+      { "mason-org/mason.nvim", opts = {} },
       "neovim/nvim-lspconfig",
-    }
+    },
   },
 
   {
     "neovim/nvim-lspconfig",
-    config = function ()
-      local configs = require('lspconfig/configs')
+    config = function()
+      local lspconfig = require("lspconfig")
+
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities.textDocument.completion.completionItem.snippetSupport = true
 
-      vim.lsp.config("lua_ls",{})
-      vim.lsp.config("ts_ls",{})
-      vim.lsp.config("ast_grep",{})
-      vim.lsp.config("codebook", {})
-      vim.lsp.config("air", {})
-      -- require("lspconfig").clangd.setup({})
-      vim.lsp.config("clangd", {
+      -- Lua (config nvim)
+      lspconfig.lua_ls.setup({
         capabilities = capabilities,
-        filetypes = {"c", "cpp"}
       })
 
-      vim.lsp.config("bqls", {
+      -- TS/JS – SINGURUL LSP de TS/JS pe care-l vrem
+      lspconfig.ts_ls.setup({
         capabilities = capabilities,
-        filetypes = {"sql"}
+        flags = {
+          debounce_text_changes = 200,
+        },
+        single_file_support = false,
+        -- root_dir și restul le las default (tsconfig/package.json/.git)
       })
 
-      vim.lsp.config("emmet_ls", {
+      -- ESLint – nu mai lint-uim "onType", doar la save / când vrei tu
+      lspconfig.eslint.setup({
         capabilities = capabilities,
-        filetypes = { "css", "eruby", "html", "javascript", "javascriptreact", "less", "sass", "scss", "svelte", "pug", "typescriptreact", "vue" },
-        init_options = {
-          html = {
-            options = {
-              ["bem.enabled"] = true,
-            },
+        settings = {
+          codeActionOnSave = {
+            enable = false, -- pune true dacă vrei autofix la save
+            mode = "all",
           },
-        }
+          format = false,   -- formatul îl las pe prettier
+          run = "onSave",   -- CHEIE: nu mai face lint la fiecare keypress
+        },
       })
 
+      -- Tailwind – OK, doar mic mod de a nu abuza de CPU
+      lspconfig.tailwindcss.setup({
+        capabilities = capabilities,
+        flags = {
+          debounce_text_changes = 300,
+        },
+      })
+
+      -- Emmet – alegem DOAR emmet_language_server, nu și emmet_ls
+      lspconfig.emmet_language_server.setup({
+        capabilities = capabilities,
+        filetypes = {
+          "html",
+          "css",
+          "javascriptreact",
+          "typescriptreact",
+        },
+      })
+
+      -- Scoatem complet emmet_ls și codebook din configul LSP
+      -- Dacă vrei să le mai folosești, le poți configura în alt fișier,
+      -- dar nu global pe toate proiectele.
+
+      -- clangd – dacă vrei să rămână pentru C/C++
+      lspconfig.clangd.setup({
+        capabilities = capabilities,
+        filetypes = { "c", "cpp" },
+      })
+
+      -- bqls – doar pentru SQL, nu afectează frontend-ul
+      lspconfig.bqls.setup({
+        capabilities = capabilities,
+        filetypes = { "sql" },
+      })
+
+      -- keymaps LSP
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
-      vim.keymap.set({"n", "v"}, "<leader>ca", vim.lsp.buf.code_action, {})
-      vim.keymap.set("n", "<leader>d", ":lua vim.diagnostic.open_float()<CR>")
-      vim.keymap.set("n", "<leader>r", ":lua vim.lsp.buf.rename()<CR>")
-
-    end
-  }
+      vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
+      vim.keymap.set("n", "<leader>d", function()
+        vim.diagnostic.open_float()
+      end, {})
+      vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, {})
+    end,
+  },
 
 }
