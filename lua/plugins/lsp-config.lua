@@ -94,12 +94,6 @@ return {
         filetypes = { "c", "cpp" },
       })
 
-      -- bqls – doar pentru SQL, nu afectează frontend-ul
-      lspconfig.bqls.setup({
-        capabilities = capabilities,
-        filetypes = { "sql" },
-      })
-
       -- keymaps LSP
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
