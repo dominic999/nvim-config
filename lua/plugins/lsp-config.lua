@@ -16,6 +16,8 @@ return {
         "eslint",
         "tailwindcss",
         "emmet_language_server",
+        "ast_grep",
+        "jdtls",
         -- restul le poți adăuga la nevoie:
         -- "basedpyright",
         -- "clangd",
@@ -93,6 +95,7 @@ return {
         capabilities = capabilities,
         filetypes = { "c", "cpp" },
       })
+
 
       -- keymaps LSP
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
