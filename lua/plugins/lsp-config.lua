@@ -9,6 +9,9 @@ return {
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
+      -- NU porni automat toate serverele instalate (ex: codebook spell-checker
+      -- se atasa pe markdown si manca CPU). Pornim doar ce configuram explicit jos.
+      automatic_enable = false,
       ensure_installed = {
         -- doar ce chiar folosești frecvent
         "lua_ls",
@@ -18,6 +21,7 @@ return {
         "emmet_language_server",
         "ast_grep",
         "jdtls",
+        "rust_analyzer",
         -- restul le poți adăuga la nevoie:
         -- "basedpyright",
         -- "clangd",
@@ -54,6 +58,15 @@ return {
         -- root_dir și restul le las default (tsconfig/package.json/.git)
       })
 
+      lspconfig.ast_grep.setup({
+        capabilities = capabilities,
+        flags = {
+          debounce_text_changes = 200,
+        },
+        single_file_support = false,
+        -- root_dir și restul le las default (tsconfig/package.json/.git)
+      })
+
       -- ESLint – nu mai lint-uim "onType", doar la save / când vrei tu
       lspconfig.eslint.setup({
         capabilities = capabilities,
@@ -73,6 +86,18 @@ return {
         flags = {
           debounce_text_changes = 300,
         },
+        -- doar fisiere web; default include markdown -> manca CPU pe .md
+        filetypes = {
+          "html",
+          "css",
+          "scss",
+          "javascript",
+          "javascriptreact",
+          "typescript",
+          "typescriptreact",
+          "vue",
+          "svelte",
+        },
       })
 
       -- Emmet – alegem DOAR emmet_language_server, nu și emmet_ls
@@ -89,6 +114,16 @@ return {
       -- Scoatem complet emmet_ls și codebook din configul LSP
       -- Dacă vrei să le mai folosești, le poți configura în alt fișier,
       -- dar nu global pe toate proiectele.
+
+      -- Rust
+      lspconfig.rust_analyzer.setup({
+        capabilities = capabilities,
+        settings = {
+          ["rust-analyzer"] = {
+            checkOnSave = true,
+          },
+        },
+      })
 
       -- clangd – dacă vrei să rămână pentru C/C++
       lspconfig.clangd.setup({
